@@ -1,0 +1,45 @@
+<div class="explore-container">
+  <h2>🔍 Explore</h2>
+
+  <mat-form-field appearance="outline" class="search-bar">
+    <mat-label>Search posts or users</mat-label>
+    <input matInput [(ngModel)]="searchQuery"
+      (ngModelChange)="search()"
+      placeholder="Search...">
+    <mat-icon matSuffix>search</mat-icon>
+  </mat-form-field>
+
+  <mat-tab-group>
+
+    <mat-tab label="📸 Posts">
+      <div *ngIf="filteredPosts.length === 0" class="no-results">
+        <h3>No posts found 😕</h3>
+      </div>
+      <app-image-card
+        *ngFor="let post of filteredPosts"
+        [post]="post">
+      </app-image-card>
+    </mat-tab>
+
+    <mat-tab label="👥 Users">
+      <div *ngIf="filteredUsers.length === 0" class="no-results">
+        <h3>No users found 😕</h3>
+      </div>
+      <mat-card class="user-card"
+        *ngFor="let user of filteredUsers"
+        [routerLink]="['/profile', user.uid]">
+        <div class="user-row">
+          <img class="user-avatar"
+            [src]="user.photoURL || 'https://via.placeholder.com/50'"
+            alt="avatar">
+          <div class="user-info">
+            <strong>{{ user.displayName }}</strong>
+            <p>{{ user.email }}</p>
+            <small>{{ user.bio || 'No bio yet' }}</small>
+          </div>
+        </div>
+      </mat-card>
+    </mat-tab>
+
+  </mat-tab-group>
+</div>

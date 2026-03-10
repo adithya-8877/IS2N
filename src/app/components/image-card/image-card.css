@@ -1,0 +1,23 @@
+.post-card {
+  max-width: 600px;
+  margin: 20px auto;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+img[mat-card-image] {
+  width: 100%;
+  max-height: 500px;
+  object-fit: cover;
+}
+
+mat-card-actions {
+  display: flex;
+  align-items: center;
+  padding: 8px;
+}
+
+mat-card-actions span {
+  font-size: 14px;
+  color: #555;
+}

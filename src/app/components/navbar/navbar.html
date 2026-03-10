@@ -1,0 +1,23 @@
+<mat-toolbar color="primary">
+  <span routerLink="/" style="cursor:pointer">📸 IS2N
+  </span>
+  <span class="spacer"></span>
+
+  <ng-container *ngIf="currentUser">
+    <button mat-icon-button routerLink="/explore">
+      <mat-icon>explore</mat-icon>
+    </button>
+    <button mat-icon-button routerLink="/upload">
+      <mat-icon>add_circle</mat-icon>
+    </button>
+    <button mat-icon-button [routerLink]="['/profile', currentUser?.uid]">
+      <mat-icon>account_circle</mat-icon>
+    </button>
+    <button mat-button (click)="logout()">Logout</button>
+  </ng-container>
+
+  <ng-container *ngIf="!currentUser">
+    <button mat-button routerLink="/login">Login</button>
+    <button mat-button routerLink="/register">Register</button>
+  </ng-container>
+</mat-toolbar>

@@ -1,0 +1,83 @@
+<div class="profile-container">
+  <mat-card class="profile-card" *ngIf="profileUser !== null && profileUser !== undefined">
+    <div class="profile-header">
+      <img class="avatar"
+        [src]="profileUser?.photoURL || 'https://via.placeholder.com/100'"
+        alt="avatar">
+
+      <div class="profile-info" *ngIf="!isEditing">
+        <h2>{{ profileUser?.displayName || 'User' }}</h2>
+        <p class="email">{{ profileUser?.email }}</p>
+        <p class="bio">{{ profileUser?.bio || 'No bio yet' }}</p>
+
+        <div class="stats">
+          <div class="stat">
+            <strong>{{ userPosts.length }}</strong>
+            <span>Posts</span>
+          </div>
+          <div class="stat">
+            <strong>{{ followerCount }}</strong>
+            <span>Followers</span>
+          </div>
+          <div class="stat">
+            <strong>{{ followingCount }}</strong>
+            <span>Following</span>
+          </div>
+        </div>
+
+        <button mat-raised-button color="primary"
+          *ngIf="isOwnProfile"
+          (click)="startEditing()">
+          ✏️ Edit Profile
+        </button>
+
+        <button mat-raised-button
+          [color]="isFollowing ? 'warn' : 'primary'"
+          *ngIf="!isOwnProfile && currentUser"
+          (click)="toggleFollow()">
+          {{ isFollowing ? 'Unfollow' : 'Follow' }}
+        </button>
+      </div>
+
+      <div class="edit-form" *ngIf="isEditing">
+        <mat-form-field appearance="outline">
+          <mat-label>Name</mat-label>
+          <input matInput [(ngModel)]="editName">
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Bio</mat-label>
+          <textarea matInput [(ngModel)]="editBio" rows="3"></textarea>
+        </mat-form-field>
+
+        <div class="edit-buttons">
+          <button mat-raised-button color="primary" (click)="saveProfile()">
+            Save
+          </button>
+          <button mat-button (click)="isEditing = false">
+            Cancel
+          </button>
+        </div>
+      </div>
+    </div>
+  </mat-card>
+
+  <div *ngIf="isLoading" class="loading">
+  <p>Loading profile...</p>
+</div>
+
+<div *ngIf="!isLoading && !profileUser" class="loading">
+  <p>User not found 😕</p>
+</div>
+
+  <h3 class="posts-title">📸 Posts ({{ userPosts.length }})</h3>
+
+  <div *ngIf="userPosts.length === 0" class="no-posts">
+    <p>No posts yet! 📷</p>
+  </div>
+
+  <app-image-card
+    *ngFor="let post of userPosts"
+    [post]="post">
+  </app-image-card>
+</div>

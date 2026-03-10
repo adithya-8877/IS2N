@@ -1,0 +1,42 @@
+<div class="upload-container">
+  <mat-card class="upload-card">
+    <mat-card-header>
+      <mat-card-title>📸 Share a Photo</mat-card-title>
+      <mat-card-subtitle>Upload a photo to your feed</mat-card-subtitle>
+    </mat-card-header>
+
+    <mat-card-content>
+
+      <div class="upload-area" *ngIf="!previewUrl">
+        <mat-icon class="upload-icon">cloud_upload</mat-icon>
+        <p>Click to select a photo</p>
+        <input type="file" (change)="onFileSelected($event)"
+          accept="image/*" class="file-input">
+      </div>
+
+      <div class="preview-area" *ngIf="previewUrl">
+        <img [src]="previewUrl" class="preview-img" alt="preview">
+        <button mat-icon-button class="remove-btn" (click)="removeImage()">
+          <mat-icon>cancel</mat-icon>
+        </button>
+      </div>
+
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Caption</mat-label>
+        <textarea matInput [(ngModel)]="caption"
+          rows="3" placeholder="Write a caption...">
+        </textarea>
+      </mat-form-field>
+
+    </mat-card-content>
+
+    <mat-card-actions>
+      <button mat-raised-button color="primary"
+        class="full-width"
+        (click)="uploadPost()"
+        [disabled]="!selectedFile || isUploading">
+        {{ isUploading ? 'Uploading...' : 'Share Photo' }}
+      </button>
+    </mat-card-actions>
+  </mat-card>
+</div>

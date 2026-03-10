@@ -1,0 +1,65 @@
+.upload-container {
+  max-width: 500px;
+  margin: 40px auto;
+  padding: 0 16px;
+}
+
+.upload-card {
+  padding: 20px;
+  border-radius: 12px;
+}
+
+.upload-area {
+  border: 2px dashed #ccc;
+  border-radius: 8px;
+  padding: 40px;
+  text-align: center;
+  cursor: pointer;
+  margin-bottom: 16px;
+  position: relative;
+}
+
+.upload-area:hover {
+  border-color: #3f51b5;
+  background: #f5f5f5;
+}
+
+.upload-icon {
+  font-size: 48px;
+  width: 48px;
+  height: 48px;
+  color: #aaa;
+}
+
+.file-input {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.preview-area {
+  position: relative;
+  margin-bottom: 16px;
+}
+
+.preview-img {
+  width: 100%;
+  border-radius: 8px;
+  max-height: 400px;
+  object-fit: cover;
+}
+
+.remove-btn {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  background: white;
+}
+
+.full-width {
+  width: 100%;
+}

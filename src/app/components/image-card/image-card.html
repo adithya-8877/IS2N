@@ -1,0 +1,28 @@
+<mat-card class="post-card">
+  <mat-card-header>
+    <img mat-card-avatar
+      [src]="post.userPhoto || 'https://via.placeholder.com/40'"
+      alt="avatar">
+    <mat-card-title>{{ post.userName }}</mat-card-title>
+    <mat-card-subtitle>{{ post.createdAt | date:'mediumDate' }}</mat-card-subtitle>
+  </mat-card-header>
+
+  <img mat-card-image [src]="post.imageUrl" alt="post image">
+
+  <mat-card-content>
+    <p>{{ post.caption }}</p>
+  </mat-card-content>
+
+  <mat-card-actions>
+    <button mat-icon-button (click)="likePost()">
+      <mat-icon [style.color]="isLiked ? 'red' : 'grey'">
+        {{ isLiked ? 'favorite' : 'favorite_border' }}
+      </mat-icon>
+    </button>
+    <span>{{ post.likes?.length || 0 }} likes</span>
+
+    <button mat-icon-button [routerLink]="['/post', post.id]">
+      <mat-icon>comment</mat-icon>
+    </button>
+  </mat-card-actions>
+</mat-card>

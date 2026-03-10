@@ -1,0 +1,60 @@
+<div class="detail-container" *ngIf="post">
+  <mat-card class="detail-card">
+
+    <mat-card-header>
+      <img mat-card-avatar
+        [src]="post.userPhoto || 'https://via.placeholder.com/40'"
+        alt="avatar">
+      <mat-card-title>{{ post.userName }}</mat-card-title>
+      <mat-card-subtitle>{{ post.createdAt | date:'medium' }}</mat-card-subtitle>
+    </mat-card-header>
+
+    <img mat-card-image [src]="post.imageUrl" alt="post">
+
+    <mat-card-content>
+      <p class="caption">{{ post.caption }}</p>
+
+      <div class="likes-row">
+        <button mat-icon-button (click)="likePost()">
+          <mat-icon [style.color]="isLiked ? 'red' : 'grey'">
+            {{ isLiked ? 'favorite' : 'favorite_border' }}
+          </mat-icon>
+        </button>
+        <span>{{ post.likes?.length || 0 }} likes</span>
+      </div>
+
+      <div class="comments-section">
+        <h3>💬 Comments</h3>
+
+        <div *ngIf="post.comments?.length === 0" class="no-comments">
+          <p>No comments yet. Be the first!</p>
+        </div>
+
+        <div class="comment"
+          *ngFor="let comment of post.comments">
+          <strong>{{ comment.userName }}</strong>
+          <span>{{ comment.text }}</span>
+          <small>{{ comment.createdAt | date:'shortTime' }}</small>
+        </div>
+
+        <div class="add-comment">
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Add a comment</mat-label>
+            <input matInput [(ngModel)]="newComment"
+              placeholder="Write a comment...">
+          </mat-form-field>
+          <button mat-raised-button color="primary"
+            (click)="addComment()"
+            [disabled]="!newComment.trim()">
+            Post
+          </button>
+        </div>
+      </div>
+    </mat-card-content>
+
+  </mat-card>
+</div>
+
+<div class="not-found" *ngIf="!post">
+  <h3>Post not found 😕</h3>
+</div>
